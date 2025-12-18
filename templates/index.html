@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>图书列表 - 在线图书馆</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 在线图书馆系统</h1>
+        
+        <div class="nav">
+            {% if session.user_id %}
+                <span>欢迎, {{ session.username }}</span>
+                <a href="{{ url_for('profile') }}">我的借阅</a>
+                <a href="{{ url_for('logout') }}">退出</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">登录</a>
+                <a href="{{ url_for('register') }}">注册</a>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <h2>馆藏书籍列表</h2>
+        <table>
+            <tr>
+                <th>书名</th>
+                <th>作者</th>
+                <th>库存</th>
+                <th>操作</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.available_stock }} / {{ book.total_stock }}</td>
+                <td>
+                    {% if book.available_stock > 0 %}
+                        <a href="{{ url_for('borrow', book_id=book.id) }}" class="button">借阅</a>
+                    {% else %}
+                        <span style="color:red">暂无库存</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

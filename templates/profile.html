@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的借阅 - 在线图书馆</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>👤 个人中心</h1>
+        <div class="nav">
+            <a href="{{ url_for('index') }}">返回图书列表</a>
+            <a href="{{ url_for('logout') }}">退出</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <h2>当前借阅中</h2>
+        {% if loans %}
+        <table>
+            <tr>
+                <th>书名</th>
+                <th>作者</th>
+                <th>借阅时间</th>
+                <th>操作</th>
+            </tr>
+            {% for loan in loans %}
+            <tr>
+                <td>{{ loan.title }}</td>
+                <td>{{ loan.author }}</td>
+                <td>{{ loan.loan_date }}</td>
+                <td>
+                    <a href="{{ url_for('return_book', loan_id=loan.loan_id) }}">归还</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>你当前没有借阅任何书籍。</p>
+        {% endif %}
+    </div>
+</body>
+</html>
